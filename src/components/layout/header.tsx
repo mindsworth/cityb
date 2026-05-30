@@ -1,16 +1,11 @@
-import { RiMenu3Line, RiPhoneLine } from "@remixicon/react"
+import { RiPhoneLine } from "@remixicon/react"
 import { Link } from "@tanstack/react-router"
+import { MobileNav } from "@/components/layout/mobile-nav"
+import { navItems } from "@/components/layout/nav-items"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { buttonVariants } from "@/components/ui/button"
 import { clinic } from "@/content/cityb"
 import { cn } from "@/lib/utils"
-
-const navItems = [
-  { label: "Home", to: "/" },
-  { label: "Treatments", to: "/treatments" },
-  { label: "Team", to: "/team" },
-  { label: "Contact", to: "/contact" }
-] as const
 
 export function Header() {
   return (
@@ -70,29 +65,7 @@ export function Header() {
           >
             Book Appointment
           </Link>
-          <details className="group relative lg:hidden">
-            <summary
-              className={cn(
-                buttonVariants({ variant: "outline", size: "icon-lg" }),
-                "list-none rounded-full [&::-webkit-details-marker]:hidden"
-              )}
-              aria-label="Open navigation"
-            >
-              <RiMenu3Line />
-            </summary>
-            <div className="absolute right-0 top-12 flex w-56 flex-col gap-1 rounded-xl border border-border/70 bg-card/95 p-2 shadow-[var(--shadow-luxury)] backdrop-blur-xl">
-              {navItems.map((item) => (
-                <Link
-                  key={item.to}
-                  to={item.to}
-                  className="rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition hover:bg-secondary/70 hover:text-foreground"
-                  activeOptions={{ exact: true }}
-                >
-                  {item.label}
-                </Link>
-              ))}
-            </div>
-          </details>
+          <MobileNav />
         </div>
       </div>
     </header>
