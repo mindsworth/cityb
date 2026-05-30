@@ -8,59 +8,199 @@
 // You should NOT make any changes in this file as it will be overwritten.
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
-import { Route as rootRouteImport } from "./routes/__root"
-import { Route as IndexRouteImport } from "./routes/index"
+import { Route as rootRouteImport } from './routes/__root'
+import { Route as TreatmentsRouteImport } from './routes/treatments'
+import { Route as TeamRouteImport } from './routes/team'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as IndexRouteImport } from './routes/index'
+import { Route as TreatmentsSkinRouteImport } from './routes/treatments.skin'
+import { Route as TreatmentsInjectablesRouteImport } from './routes/treatments.injectables'
+import { Route as TreatmentsBodyRouteImport } from './routes/treatments.body'
 
-const IndexRoute = IndexRouteImport.update({
-  id: "/",
-  path: "/",
+const TreatmentsRoute = TreatmentsRouteImport.update({
+  id: '/treatments',
+  path: '/treatments',
   getParentRoute: () => rootRouteImport,
+} as any)
+const TeamRoute = TeamRouteImport.update({
+  id: '/team',
+  path: '/team',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TreatmentsSkinRoute = TreatmentsSkinRouteImport.update({
+  id: '/skin',
+  path: '/skin',
+  getParentRoute: () => TreatmentsRoute,
+} as any)
+const TreatmentsInjectablesRoute = TreatmentsInjectablesRouteImport.update({
+  id: '/injectables',
+  path: '/injectables',
+  getParentRoute: () => TreatmentsRoute,
+} as any)
+const TreatmentsBodyRoute = TreatmentsBodyRouteImport.update({
+  id: '/body',
+  path: '/body',
+  getParentRoute: () => TreatmentsRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
-  "/": typeof IndexRoute
+  '/': typeof IndexRoute
+  '/contact': typeof ContactRoute
+  '/team': typeof TeamRoute
+  '/treatments': typeof TreatmentsRouteWithChildren
+  '/treatments/body': typeof TreatmentsBodyRoute
+  '/treatments/injectables': typeof TreatmentsInjectablesRoute
+  '/treatments/skin': typeof TreatmentsSkinRoute
 }
 export interface FileRoutesByTo {
-  "/": typeof IndexRoute
+  '/': typeof IndexRoute
+  '/contact': typeof ContactRoute
+  '/team': typeof TeamRoute
+  '/treatments': typeof TreatmentsRouteWithChildren
+  '/treatments/body': typeof TreatmentsBodyRoute
+  '/treatments/injectables': typeof TreatmentsInjectablesRoute
+  '/treatments/skin': typeof TreatmentsSkinRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  "/": typeof IndexRoute
+  '/': typeof IndexRoute
+  '/contact': typeof ContactRoute
+  '/team': typeof TeamRoute
+  '/treatments': typeof TreatmentsRouteWithChildren
+  '/treatments/body': typeof TreatmentsBodyRoute
+  '/treatments/injectables': typeof TreatmentsInjectablesRoute
+  '/treatments/skin': typeof TreatmentsSkinRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: "/"
+  fullPaths:
+    | '/'
+    | '/contact'
+    | '/team'
+    | '/treatments'
+    | '/treatments/body'
+    | '/treatments/injectables'
+    | '/treatments/skin'
   fileRoutesByTo: FileRoutesByTo
-  to: "/"
-  id: "__root__" | "/"
+  to:
+    | '/'
+    | '/contact'
+    | '/team'
+    | '/treatments'
+    | '/treatments/body'
+    | '/treatments/injectables'
+    | '/treatments/skin'
+  id:
+    | '__root__'
+    | '/'
+    | '/contact'
+    | '/team'
+    | '/treatments'
+    | '/treatments/body'
+    | '/treatments/injectables'
+    | '/treatments/skin'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ContactRoute: typeof ContactRoute
+  TeamRoute: typeof TeamRoute
+  TreatmentsRoute: typeof TreatmentsRouteWithChildren
 }
 
-declare module "@tanstack/react-router" {
+declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    "/": {
-      id: "/"
-      path: "/"
-      fullPath: "/"
+    '/treatments': {
+      id: '/treatments'
+      path: '/treatments'
+      fullPath: '/treatments'
+      preLoaderRoute: typeof TreatmentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/team': {
+      id: '/team'
+      path: '/team'
+      fullPath: '/team'
+      preLoaderRoute: typeof TeamRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/treatments/skin': {
+      id: '/treatments/skin'
+      path: '/skin'
+      fullPath: '/treatments/skin'
+      preLoaderRoute: typeof TreatmentsSkinRouteImport
+      parentRoute: typeof TreatmentsRoute
+    }
+    '/treatments/injectables': {
+      id: '/treatments/injectables'
+      path: '/injectables'
+      fullPath: '/treatments/injectables'
+      preLoaderRoute: typeof TreatmentsInjectablesRouteImport
+      parentRoute: typeof TreatmentsRoute
+    }
+    '/treatments/body': {
+      id: '/treatments/body'
+      path: '/body'
+      fullPath: '/treatments/body'
+      preLoaderRoute: typeof TreatmentsBodyRouteImport
+      parentRoute: typeof TreatmentsRoute
     }
   }
 }
 
+interface TreatmentsRouteChildren {
+  TreatmentsBodyRoute: typeof TreatmentsBodyRoute
+  TreatmentsInjectablesRoute: typeof TreatmentsInjectablesRoute
+  TreatmentsSkinRoute: typeof TreatmentsSkinRoute
+}
+
+const TreatmentsRouteChildren: TreatmentsRouteChildren = {
+  TreatmentsBodyRoute: TreatmentsBodyRoute,
+  TreatmentsInjectablesRoute: TreatmentsInjectablesRoute,
+  TreatmentsSkinRoute: TreatmentsSkinRoute,
+}
+
+const TreatmentsRouteWithChildren = TreatmentsRoute._addFileChildren(
+  TreatmentsRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ContactRoute: ContactRoute,
+  TeamRoute: TeamRoute,
+  TreatmentsRoute: TreatmentsRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
 
-import type { getRouter } from "./router.tsx"
-import type { createStart } from "@tanstack/react-start"
-declare module "@tanstack/react-start" {
+import type { getRouter } from './router.tsx'
+import type { createStart } from '@tanstack/react-start'
+declare module '@tanstack/react-start' {
   interface Register {
     ssr: true
     router: Awaited<ReturnType<typeof getRouter>>
