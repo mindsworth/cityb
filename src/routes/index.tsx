@@ -75,8 +75,8 @@ function HomePage() {
                 alt="Aesthetic medicine consultation"
                 className="aspect-[16/10] w-full object-cover"
               />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-primary/88 to-transparent p-6 text-primary-foreground">
-                <Badge className="border-white/15 bg-white/12 text-white">
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-foreground/88 to-transparent p-6 text-background">
+                <Badge className="border-background/15 bg-background/12 text-background">
                   <RiShieldStarLine data-icon="inline-start" />
                   Expert physicians
                 </Badge>
@@ -162,16 +162,16 @@ function HomePage() {
           </div>
         </Section>
 
-        <Section className="bg-primary text-primary-foreground">
+        <Section className="bg-foreground text-background">
           <div className="grid gap-8 lg:grid-cols-[0.75fr_1.25fr] lg:items-end">
             <div data-reveal>
-              <p className="text-xs font-semibold tracking-[0.3em] text-primary-foreground/58 uppercase">
+              <p className="text-xs font-semibold tracking-[0.3em] text-background/58 uppercase">
                 Client testimonials
               </p>
               <h2 className="mt-4 font-heading text-4xl leading-tight sm:text-5xl">
                 Calm, professional and deeply personal.
               </h2>
-              <p className="mt-5 max-w-md text-sm leading-7 text-primary-foreground/68">
+              <p className="mt-5 max-w-md text-sm leading-7 text-background/68">
                 Short notes from clients who value thoughtful attention,
                 professional care and visible confidence.
               </p>

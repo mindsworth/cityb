@@ -1,5 +1,6 @@
 import { RiMenu3Line, RiPhoneLine } from "@remixicon/react"
 import { Link } from "@tanstack/react-router"
+import { ThemeToggle } from "@/components/theme-toggle"
 import { buttonVariants } from "@/components/ui/button"
 import { clinic } from "@/content/cityb"
 import { cn } from "@/lib/utils"
@@ -46,6 +47,7 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <ThemeToggle />
           <a
             href={clinic.phoneHref}
             className={cn(

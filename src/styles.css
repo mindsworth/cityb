@@ -82,6 +82,40 @@
   --sidebar-ring: #c9a34a;
 }
 
+.dark {
+  --background: #171411;
+  --foreground: #f3ece3;
+  --card: #211c18;
+  --card-foreground: #f3ece3;
+  --popover: #211c18;
+  --popover-foreground: #f3ece3;
+  --primary: #f3ece3;
+  --primary-foreground: #171411;
+  --secondary: #334036;
+  --secondary-foreground: #dfe8df;
+  --muted: #2a241f;
+  --muted-foreground: #a79f94;
+  --accent: #c9a34a;
+  --accent-foreground: #171411;
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: color-mix(in srgb, #f3ece3 12%, #171411);
+  --input: color-mix(in srgb, #f3ece3 14%, #171411);
+  --ring: #c9a34a;
+  --chart-1: #c9a34a;
+  --chart-2: #6f8a72;
+  --chart-3: #f3ece3;
+  --chart-4: #3a342d;
+  --chart-5: #e0b85a;
+  --sidebar: #211c18;
+  --sidebar-foreground: #f3ece3;
+  --sidebar-primary: #f3ece3;
+  --sidebar-primary-foreground: #171411;
+  --sidebar-accent: #334036;
+  --sidebar-accent-foreground: #dfe8df;
+  --sidebar-border: color-mix(in srgb, #f3ece3 12%, #171411);
+  --sidebar-ring: #c9a34a;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -91,6 +125,10 @@
   }
   html {
     @apply font-sans;
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
   }
   body::selection {
     background: color-mix(in oklch, var(--color-accent) 55%, white);
@@ -99,5 +137,13 @@
     background-image:
       radial-gradient(circle at top, rgba(201, 163, 74, 0.12), transparent 26%),
       linear-gradient(180deg, rgba(246, 240, 234, 0.92), rgba(246, 240, 234, 1));
+  }
+  html.dark body {
+    background-image:
+      radial-gradient(circle at top, rgba(201, 163, 74, 0.08), transparent 28%),
+      linear-gradient(180deg, rgba(23, 20, 17, 0.96), rgba(23, 20, 17, 1));
+  }
+  html.dark body::selection {
+    background: color-mix(in oklch, var(--color-accent) 45%, #171411);
   }
 }

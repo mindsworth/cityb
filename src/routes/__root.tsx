@@ -8,6 +8,9 @@ import {
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools"
 import { Footer } from "@/components/layout/footer"
 import { Header } from "@/components/layout/header"
+import { NotFoundPage } from "@/components/not-found"
+import { ThemeProvider } from "@/components/theme-provider"
+import { themeInitScript } from "@/lib/theme"
 
 import appCss from "../styles.css?url"
 
@@ -38,26 +41,28 @@ export const Route = createRootRoute({
     ]
   }),
   component: RootLayout,
+  notFoundComponent: NotFoundPage,
   shellComponent: RootDocument
 })
 
 function RootLayout() {
   return (
-    <>
+    <ThemeProvider>
       <Header />
       <main>
         <Outlet />
       </main>
       <Footer />
-    </>
+    </ThemeProvider>
   )
 }
 
 function RootDocument({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <HeadContent />
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body>
         {children}

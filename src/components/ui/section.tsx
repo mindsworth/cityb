@@ -23,7 +23,7 @@ export function Section({
       className={cn(
         "py-16 sm:py-20",
         variant === "muted" && "bg-secondary/60",
-        variant === "dark" && "bg-primary text-primary-foreground",
+        variant === "dark" && "bg-foreground text-background",
         className
       )}
       {...props}

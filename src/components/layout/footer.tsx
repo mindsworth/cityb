@@ -9,19 +9,19 @@ import { clinic } from "@/content/cityb"
 
 export function Footer() {
   return (
-    <footer className="border-t border-border bg-primary text-primary-foreground">
+    <footer className="border-t border-border bg-foreground text-background">
       <div className="mx-auto grid w-full max-w-7xl gap-10 px-5 py-12 sm:px-8 lg:grid-cols-[1.2fr_0.8fr_0.8fr] lg:px-12">
         <div>
           <p className="font-heading text-4xl font-semibold tracking-tight">
             CityB Aesthetic Clinic
           </p>
-          <p className="mt-4 max-w-md text-sm leading-7 text-primary-foreground/70">
+          <p className="mt-4 max-w-md text-sm leading-7 text-background/70">
             A premium beauty and wellness destination in Port Harcourt, blending
             clinical precision, luxury comfort and visible results.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-sm text-primary-foreground/72">
-          <p className="text-xs font-semibold tracking-[0.24em] text-primary-foreground uppercase">
+        <div className="flex flex-col gap-4 text-sm text-background/72">
+          <p className="text-xs font-semibold tracking-[0.24em] text-background uppercase">
             Visit
           </p>
           <p className="flex gap-3">
@@ -29,14 +29,14 @@ export function Footer() {
             <span>{clinic.address}</span>
           </p>
           <a
-            className="flex gap-3 hover:text-primary-foreground"
+            className="flex gap-3 hover:text-background"
             href={clinic.phoneHref}
           >
             <RiPhoneLine />
             <span>{clinic.phone}</span>
           </a>
           <a
-            className="flex gap-3 hover:text-primary-foreground"
+            className="flex gap-3 hover:text-background"
             href={clinic.emailHref}
           >
             <RiMailLine />
@@ -49,32 +49,32 @@ export function Footer() {
           </p>
           <Link
             to="/treatments"
-            className="text-sm text-primary-foreground/72 hover:text-primary-foreground"
+            className="text-sm text-background/72 hover:text-background"
           >
             Treatments
           </Link>
           <Link
             to="/team"
-            className="text-sm text-primary-foreground/72 hover:text-primary-foreground"
+            className="text-sm text-background/72 hover:text-background"
           >
             Our Experts
           </Link>
           <Link
             to="/contact"
-            className="text-sm text-primary-foreground/72 hover:text-primary-foreground"
+            className="text-sm text-background/72 hover:text-background"
           >
             Contact & Booking
           </Link>
           <a
             href={`https://${clinic.website}`}
-            className="mt-2 inline-flex items-center gap-2 text-sm text-primary-foreground/72 hover:text-primary-foreground"
+            className="mt-2 inline-flex items-center gap-2 text-sm text-background/72 hover:text-background"
           >
             <RiInstagramLine />
             CityB Links
           </a>
         </div>
       </div>
-      <div className="border-t border-white/10 px-5 py-5 text-center text-xs text-primary-foreground/55">
+      <div className="border-t border-background/10 px-5 py-5 text-center text-xs text-background/55">
         © {new Date().getFullYear()} CityB Aesthetic Clinic. All rights
         reserved.
       </div>
