@@ -22,7 +22,7 @@ export function Header() {
           aria-label="CityB Aesthetic Clinic home"
         >
           <CityBMark />
-          <div className="leading-none">
+          <div className="leading-none hidden md:block">
             <p className="font-heading text-[1.35rem] font-medium tracking-[0.04em] text-foreground">
               CityB
             </p>
