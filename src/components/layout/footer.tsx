@@ -1,82 +1,128 @@
-import {
-  RiInstagramLine,
-  RiMailLine,
-  RiMapPin2Line,
-  RiPhoneLine
-} from "@remixicon/react"
+import { RiArrowRightUpLine } from "@remixicon/react"
 import { Link } from "@tanstack/react-router"
 import { clinic } from "@/content/cityb"
+import { cn } from "@/lib/utils"
+
+const navLinks = [
+  { label: "Treatments", to: "/treatments" },
+  { label: "Our Experts", to: "/team" },
+  { label: "Contact", to: "/contact" }
+] as const
+
+function CornerRivet({ className }: { className?: string }) {
+  return (
+    <span
+      aria-hidden
+      className={cn(
+        "absolute size-2 rounded-full border border-white/25 bg-white/10",
+        className
+      )}
+    />
+  )
+}
+
+function FooterLink({
+  label,
+  to,
+  href,
+  external = false
+}: {
+  label: string
+  to?: (typeof navLinks)[number]["to"]
+  href?: string
+  external?: boolean
+}) {
+  const className =
+    "inline-flex items-center gap-1.5 text-sm text-white/82 transition hover:text-white"
+
+  if (external && href) {
+    return (
+      <a href={href} target="_blank" rel="noreferrer" className={className}>
+        {label}
+        <RiArrowRightUpLine className="size-3.5" />
+      </a>
+    )
+  }
+
+  if (to) {
+    return (
+      <Link to={to} className={className}>
+        {label}
+        <RiArrowRightUpLine className="size-3.5" />
+      </Link>
+    )
+  }
+
+  return null
+}
 
 export function Footer() {
+  const year = new Date().getFullYear()
+
   return (
-    <footer className="border-t border-border bg-foreground text-background">
-      <div className="mx-auto grid w-full max-w-7xl gap-10 px-5 py-12 sm:px-8 lg:grid-cols-[1.2fr_0.8fr_0.8fr] lg:px-12">
-        <div>
-          <p className="font-heading text-4xl font-semibold tracking-tight">
-            CityB Aesthetic Clinic
-          </p>
-          <p className="mt-4 max-w-md text-sm leading-7 text-background/70">
-            A premium beauty and wellness destination in Port Harcourt, blending
-            clinical precision, luxury comfort and visible results.
+    <footer className="px-5 pb-10 pt-16 sm:px-8 lg:px-12">
+      <div className="mx-auto w-full ">
+        <div className="@container relative min-h-[26rem] overflow-hidden rounded-[1.75rem] border border-white/10 bg-[#161412] px-6 py-8 sm:min-h-[32rem] sm:px-8 sm:py-10 lg:min-h-[30rem] lg:px-10 lg:py-12">
+          <CornerRivet className="left-5 top-5 sm:left-6 sm:top-6" />
+          <CornerRivet className="right-5 top-5 sm:right-6 sm:top-6" />
+          <CornerRivet className="bottom-5 left-5 sm:bottom-6 sm:left-6" />
+          <CornerRivet className="right-5 bottom-5 sm:right-6 sm:bottom-6" />
+
+          <div className="relative z-10 flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
+            <div className="max-w-xl">
+              <h2 className="font-heading text-4xl leading-none text-white sm:text-5xl">
+                Contacts
+              </h2>
+              <a
+                href={clinic.emailHref}
+                className="mt-5 inline-flex items-center gap-2 text-lg text-accent transition hover:text-accent/80 sm:text-xl"
+              >
+                {clinic.email}
+                <RiArrowRightUpLine className="size-4" />
+              </a>
+              <a
+                href={clinic.phoneHref}
+                className="mt-3 inline-flex items-center gap-2 text-base text-accent transition hover:text-accent/80"
+              >
+                {clinic.phone}
+                <RiArrowRightUpLine className="size-3.5" />
+              </a>
+              <p className="mt-5 max-w-sm text-sm leading-7 text-white/45">
+                {clinic.address}
+              </p>
+            </div>
+
+            <div className="flex flex-col gap-5 lg:items-end lg:text-right">
+              <p className="text-sm text-white/40">
+                © {year} {clinic.name}
+              </p>
+              <nav
+                aria-label="Footer"
+                className="flex flex-wrap gap-x-6 gap-y-3 lg:justify-end"
+              >
+                {navLinks.map((link) => (
+                  <FooterLink
+                    key={link.label}
+                    label={link.label}
+                    to={link.to}
+                  />
+                ))}
+                <FooterLink
+                  label="Instagram"
+                  href={`https://${clinic.website}`}
+                  external
+                />
+              </nav>
+            </div>
+          </div>
+
+          <p
+            aria-hidden
+            className="pointer-events-none absolute right-0 bottom-0 left-0 z-0 w-full translate-y-[20%] scale-x-[1.02] select-none whitespace-nowrap text-center font-heading text-[clamp(14rem,33cqi,24rem)] font-semibold leading-none -tracking-widest text-white/[0.07]"
+          >
+            CityB
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-sm text-background/72">
-          <p className="text-xs font-semibold tracking-[0.24em] text-background uppercase">
-            Visit
-          </p>
-          <p className="flex gap-3">
-            <RiMapPin2Line className="mt-1 shrink-0" />
-            <span>{clinic.address}</span>
-          </p>
-          <a
-            className="flex gap-3 hover:text-background"
-            href={clinic.phoneHref}
-          >
-            <RiPhoneLine />
-            <span>{clinic.phone}</span>
-          </a>
-          <a
-            className="flex gap-3 hover:text-background"
-            href={clinic.emailHref}
-          >
-            <RiMailLine />
-            <span>{clinic.email}</span>
-          </a>
-        </div>
-        <div className="flex flex-col gap-4">
-          <p className="text-xs font-semibold tracking-[0.24em] uppercase">
-            Explore
-          </p>
-          <Link
-            to="/treatments"
-            className="text-sm text-background/72 hover:text-background"
-          >
-            Treatments
-          </Link>
-          <Link
-            to="/team"
-            className="text-sm text-background/72 hover:text-background"
-          >
-            Our Experts
-          </Link>
-          <Link
-            to="/contact"
-            className="text-sm text-background/72 hover:text-background"
-          >
-            Contact & Booking
-          </Link>
-          <a
-            href={`https://${clinic.website}`}
-            className="mt-2 inline-flex items-center gap-2 text-sm text-background/72 hover:text-background"
-          >
-            <RiInstagramLine />
-            CityB Links
-          </a>
-        </div>
-      </div>
-      <div className="border-t border-background/10 px-5 py-5 text-center text-xs text-background/55">
-        © {new Date().getFullYear()} CityB Aesthetic Clinic. All rights
-        reserved.
       </div>
     </footer>
   )

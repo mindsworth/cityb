@@ -146,4 +146,9 @@
   html.dark body::selection {
     background: color-mix(in oklch, var(--color-accent) 45%, #171411);
   }
+  @media (prefers-reduced-motion: no-preference) {
+    [data-hero-animate] {
+      opacity: 0;
+    }
+  }
 }

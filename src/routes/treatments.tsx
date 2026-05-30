@@ -24,14 +24,21 @@ function TreatmentsPage() {
   return (
     <>
       <Section
+        animatedHeader
         eyebrow="Treatments"
         title="A curated treatment menu, organized around your goals."
         description="Browse the core CityB pathways: facial aesthetics for refinement, skin health for clarity and renewal, and body confidence for contour and restoration."
         className="pt-20"
       >
-        <div className="grid gap-4 md:grid-cols-3">
+        <div
+          data-animate-group
+          data-animate-type="scale-in"
+          data-animate-stagger="0.1"
+          className="grid gap-4 md:grid-cols-3"
+        >
           {treatmentCategories.map((category) => (
             <a
+              data-animate
               key={category.slug}
               href={`#${category.slug}`}
               className="rounded-lg border border-border bg-card p-5 transition hover:-translate-y-1 hover:shadow-[0_20px_70px_rgba(50,37,18,0.08)]"
@@ -50,6 +57,7 @@ function TreatmentsPage() {
         <Section
           key={category.slug}
           id={category.slug}
+          animatedHeader
           eyebrow={category.eyebrow}
           title={category.title}
           description={category.description}
@@ -57,13 +65,21 @@ function TreatmentsPage() {
         >
           <div className="grid gap-8 lg:grid-cols-[0.72fr_1.28fr]">
             <img
+              data-animate="image-reveal"
+              data-parallax="0.1"
               src={category.heroImage}
               alt={`${category.title} treatments at CityB Aesthetic Clinic`}
-              className="aspect-[4/5] w-full rounded-lg object-cover"
+              className="aspect-[4/5] w-full rounded-lg object-cover will-change-transform"
             />
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div
+              data-animate-group
+              data-animate-type="blur-in"
+              data-animate-stagger="0.07"
+              className="grid gap-4 sm:grid-cols-2"
+            >
               {category.treatments.map((treatment) => (
                 <article
+                  data-animate
                   key={treatment.name}
                   className="rounded-lg border border-border bg-card p-5"
                 >
@@ -76,6 +92,8 @@ function TreatmentsPage() {
             </div>
           </div>
           <Link
+            data-animate="fade-up"
+            data-animate-delay="0.08"
             to="/contact"
             className={cn(
               buttonVariants({ size: "lg" }),

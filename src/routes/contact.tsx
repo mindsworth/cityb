@@ -5,7 +5,7 @@ import {
   RiTimeLine
 } from "@remixicon/react"
 import { createFileRoute } from "@tanstack/react-router"
-import type { ReactNode } from "react"
+import type { HTMLAttributes, ReactNode } from "react"
 import { Button } from "@/components/ui/button"
 import { Section } from "@/components/ui/section"
 import { clinic } from "@/content/cityb"
@@ -27,33 +27,45 @@ export const Route = createFileRoute("/contact")({
 function ContactPage() {
   return (
     <Section
+      animatedHeader
       eyebrow="Contact & booking"
       title="Schedule a private CityB Aesthetic Clinic appointment."
       description="For bookings, treatment questions or clinic directions, reach the team using the details below."
       className="pt-20"
     >
       <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
-        <div className="rounded-lg border border-border bg-card p-6 sm:p-8">
+        <div
+          data-animate="slide-right"
+          className="rounded-lg border border-border bg-card p-6 sm:p-8"
+        >
           <h2 className="font-heading text-4xl">Clinic details</h2>
-          <div className="mt-8 grid gap-6">
+          <div
+            data-animate-group
+            data-animate-type="fade-up"
+            data-animate-stagger="0.07"
+            className="mt-8 grid gap-6"
+          >
             <ContactRow
+              data-animate
               icon={<RiMapPin2Line />}
               label="Address"
               value={clinic.address}
             />
             <ContactRow
+              data-animate
               icon={<RiPhoneLine />}
               label="Phone"
               value={clinic.phone}
               href={clinic.phoneHref}
             />
             <ContactRow
+              data-animate
               icon={<RiMailLine />}
               label="Email"
               value={clinic.email}
               href={clinic.emailHref}
             />
-            <div className="flex gap-4">
+            <div data-animate className="flex gap-4">
               <RiTimeLine className="mt-1 shrink-0 text-muted-foreground" />
               <div>
                 <p className="text-sm font-semibold">Opening hours</p>
@@ -79,28 +91,37 @@ function ContactPage() {
           </div>
         </div>
 
-        <form className="rounded-lg border border-border bg-secondary/60 p-6 sm:p-8">
+        <form
+          data-animate="slide-left"
+          className="rounded-lg border border-border bg-secondary/60 p-6 sm:p-8"
+        >
           <h2 className="font-heading text-4xl">Request a call back</h2>
           <p className="mt-3 text-sm leading-7 text-muted-foreground">
             Share a few details and the clinic team can help match you with the
             right consultation pathway.
           </p>
-          <div className="mt-8 grid gap-4">
-            <label className="flex flex-col gap-2 text-sm font-medium">
+          <div
+            data-animate-group
+            data-animate-type="fade-in"
+            data-animate-stagger="0.06"
+            data-animate-delay="0.1"
+            className="mt-8 grid gap-4"
+          >
+            <label data-animate className="flex flex-col gap-2 text-sm font-medium">
               Full name
               <input
                 className="h-12 rounded-md border border-input bg-background px-4 text-sm outline-none focus:border-ring focus:ring-2 focus:ring-ring/20"
                 placeholder="Your name"
               />
             </label>
-            <label className="flex flex-col gap-2 text-sm font-medium">
+            <label data-animate className="flex flex-col gap-2 text-sm font-medium">
               Phone or email
               <input
                 className="h-12 rounded-md border border-input bg-background px-4 text-sm outline-none focus:border-ring focus:ring-2 focus:ring-ring/20"
                 placeholder="How should we reach you?"
               />
             </label>
-            <label className="flex flex-col gap-2 text-sm font-medium">
+            <label data-animate className="flex flex-col gap-2 text-sm font-medium">
               Treatment interest
               <select className="h-12 rounded-md border border-input bg-background px-4 text-sm outline-none focus:border-ring focus:ring-2 focus:ring-ring/20">
                 <option>Injectables</option>
@@ -109,14 +130,14 @@ function ContactPage() {
                 <option>General consultation</option>
               </select>
             </label>
-            <label className="flex flex-col gap-2 text-sm font-medium">
+            <label data-animate className="flex flex-col gap-2 text-sm font-medium">
               Message
               <textarea
                 className="min-h-32 rounded-md border border-input bg-background px-4 py-3 text-sm outline-none focus:border-ring focus:ring-2 focus:ring-ring/20"
                 placeholder="Tell us what you would like to improve or ask."
               />
             </label>
-            <Button className="mt-2 h-12 rounded-full px-6" type="submit">
+            <Button data-animate className="mt-2 h-12 rounded-full px-6" type="submit">
               Send enquiry
             </Button>
           </div>
@@ -130,15 +151,16 @@ function ContactRow({
   icon,
   label,
   value,
-  href
+  href,
+  ...props
 }: {
   icon: ReactNode
   label: string
   value: string
   href?: string
-}) {
+} & HTMLAttributes<HTMLDivElement>) {
   return (
-    <div className="flex gap-4">
+    <div className="flex gap-4" {...props}>
       <span className="mt-1 shrink-0 text-muted-foreground">{icon}</span>
       <div>
         <p className="text-sm font-semibold">{label}</p>
@@ -150,9 +172,7 @@ function ContactRow({
             {value}
           </a>
         ) : (
-          <p className="mt-2 text-sm leading-7 text-muted-foreground">
-            {value}
-          </p>
+          <p className="mt-2 text-sm leading-7 text-muted-foreground">{value}</p>
         )}
       </div>
     </div>

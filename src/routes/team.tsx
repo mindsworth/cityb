@@ -23,21 +23,24 @@ export const Route = createFileRoute("/team")({
 function TeamPage() {
   return (
     <Section
+      animatedHeader
       eyebrow="Our medical aesthetics experts"
       title="Clinical expertise with a calm, patient-first approach."
       description="CityB speaks like a trusted aesthetic professional: expert, reassuring, refined and warm."
       className="pt-20"
     >
       <div className="grid gap-8">
-        {doctors.map((doctor) => (
+        {doctors.map((doctor, index) => (
           <article
+            data-animate={index % 2 === 0 ? "slide-left" : "slide-right"}
             key={doctor.name}
             className="grid overflow-hidden rounded-lg border border-border bg-card md:grid-cols-[0.75fr_1.25fr]"
           >
             <img
+              data-parallax="0.08"
               src={doctor.image}
               alt={doctor.name}
-              className="h-full min-h-80 w-full object-cover"
+              className="h-full min-h-80 w-full object-cover will-change-transform"
             />
             <div className="flex flex-col justify-center p-6 sm:p-8">
               <Badge className="w-fit">{doctor.title}</Badge>

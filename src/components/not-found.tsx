@@ -12,7 +12,7 @@ export function NotFoundPage() {
       description="The page you are looking for may have been moved, removed, or never existed."
       className="min-h-[50vh] pt-20"
     >
-      <div className="flex flex-wrap gap-3">
+      <div data-animate="fade-up" className="flex flex-wrap gap-3">
         <Link to="/" className={cn(buttonVariants({ size: "lg" }))}>
           Return home
         </Link>

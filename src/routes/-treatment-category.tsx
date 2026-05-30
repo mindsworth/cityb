@@ -19,6 +19,7 @@ export function TreatmentCategoryPage({
 
   return (
     <Section
+      animatedHeader
       eyebrow={category.eyebrow}
       title={`${category.title} at CityB Aesthetic Clinic`}
       description={category.description}
@@ -26,13 +27,21 @@ export function TreatmentCategoryPage({
     >
       <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr]">
         <img
+          data-animate="image-reveal"
+          data-parallax="0.12"
           src={category.heroImage}
           alt={`${category.title} treatments`}
-          className="aspect-[4/5] w-full rounded-lg object-cover"
+          className="aspect-[4/5] w-full rounded-lg object-cover will-change-transform"
         />
-        <div className="flex flex-col gap-4">
+        <div
+          data-animate-group
+          data-animate-type="fade-up"
+          data-animate-stagger="0.09"
+          className="flex flex-col gap-4"
+        >
           {category.treatments.map((treatment) => (
             <article
+              data-animate
               key={treatment.name}
               className="rounded-lg border border-border bg-card p-5"
             >
@@ -44,6 +53,7 @@ export function TreatmentCategoryPage({
             </article>
           ))}
           <Link
+            data-animate
             to="/contact"
             className={cn(
               buttonVariants({ size: "lg" }),
