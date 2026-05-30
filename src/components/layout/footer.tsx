@@ -62,7 +62,7 @@ export function Footer() {
   return (
     <footer className="px-5 pb-10 pt-16 sm:px-8 lg:px-12">
       <div className="mx-auto w-full ">
-        <div className="@container relative min-h-[26rem] overflow-hidden rounded-[1.75rem] border border-white/10 bg-[#161412] px-6 py-8 sm:min-h-[32rem] sm:px-8 sm:py-10 lg:min-h-[30rem] lg:px-10 lg:py-12">
+        <div className="@container relative min-h-104 overflow-hidden rounded-[1.75rem] border border-white/10 bg-[#161412] px-6 py-8 sm:min-h-128 sm:px-8 sm:py-10 lg:min-h-120 lg:px-10 lg:py-12">
           <CornerRivet className="left-5 top-5 sm:left-6 sm:top-6" />
           <CornerRivet className="right-5 top-5 sm:right-6 sm:top-6" />
           <CornerRivet className="bottom-5 left-5 sm:bottom-6 sm:left-6" />
