@@ -6,7 +6,7 @@ import {
   Scripts
 } from "@tanstack/react-router"
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools"
-import { Footer } from "@/components/layout/footer"
+import { FooterReveal } from "@/components/layout/footer-reveal"
 import { Header } from "@/components/layout/header"
 import { NotFoundPage } from "@/components/not-found"
 import { ThemeProvider } from "@/components/theme-provider"
@@ -35,6 +35,19 @@ export const Route = createRootRoute({
     ],
     links: [
       {
+        rel: "preconnect",
+        href: "https://fonts.googleapis.com"
+      },
+      {
+        rel: "preconnect",
+        href: "https://fonts.gstatic.com",
+        crossOrigin: "anonymous"
+      },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap"
+      },
+      {
         rel: "stylesheet",
         href: appCss
       }
@@ -49,10 +62,11 @@ function RootLayout() {
   return (
     <ThemeProvider>
       <Header />
-      <main>
-        <Outlet />
-      </main>
-      <Footer />
+      <FooterReveal>
+        <main>
+          <Outlet />
+        </main>
+      </FooterReveal>
     </ThemeProvider>
   )
 }
@@ -62,6 +76,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
     <html lang="en" suppressHydrationWarning>
       <head>
         <HeadContent />
+        {/** biome-ignore lint/security/noDangerouslySetInnerHtml: "This is a valid use of dangerouslySetInnerHTML" */}
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body>

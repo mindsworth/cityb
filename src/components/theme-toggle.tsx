@@ -13,7 +13,7 @@ export function ThemeToggle() {
       onClick={toggleTheme}
       className={cn(
         buttonVariants({ variant: "outline", size: "icon-lg" }),
-        "rounded-full"
+        "rounded-full border-border/70 transition duration-500 hover:border-accent/40 hover:text-accent"
       )}
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
     >

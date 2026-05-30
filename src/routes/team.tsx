@@ -27,7 +27,7 @@ function TeamPage() {
       eyebrow="Our medical aesthetics experts"
       title="Clinical expertise with a calm, patient-first approach."
       description="CityB speaks like a trusted aesthetic professional: expert, reassuring, refined and warm."
-      className="pt-20"
+      className="pt-20 min-h-screen"
     >
       <div className="grid gap-8">
         {doctors.map((doctor, index) => (

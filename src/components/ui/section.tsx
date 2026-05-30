@@ -29,14 +29,15 @@ export function Section({
     <section
       ref={ref}
       className={cn(
-        "py-16 sm:py-20",
-        variant === "muted" && "bg-secondary/60",
+        "py-20 sm:py-24",
+        variant === "muted" &&
+          "border-y border-border/50 bg-secondary/35 backdrop-blur-sm",
         variant === "dark" && "bg-foreground text-background",
         className
       )}
       {...props}
     >
-      <div className="mx-auto flex w-full max-w-7xl flex-col gap-10 px-5 sm:px-8 lg:px-12">
+      <div className="mx-auto flex w-full max-w-7xl flex-col gap-12 px-5 sm:px-8 lg:px-12">
         {(eyebrow || title || description) && (
           <div
             className="max-w-3xl"
@@ -49,17 +50,18 @@ export function Section({
               : {})}
           >
             {eyebrow && (
-              <p
+              <div
                 {...(animatedHeader ? { "data-animate": "fade-up" } : {})}
-                className="text-[0.7rem] font-semibold tracking-[0.32em] text-muted-foreground uppercase"
+                className="flex items-center gap-3"
               >
-                {eyebrow}
-              </p>
+                <span aria-hidden className="luxury-divider" />
+                <p className="luxury-eyebrow">{eyebrow}</p>
+              </div>
             )}
             {title && (
               <h2
                 {...(animatedHeader ? { "data-animate": "fade-up" } : {})}
-                className="mt-3 font-heading text-4xl leading-tight text-foreground sm:text-5xl"
+                className="mt-5 font-heading text-4xl font-light leading-[1.05] tracking-[-0.02em] text-foreground sm:text-5xl lg:text-[3.35rem]"
               >
                 {title}
               </h2>
@@ -67,7 +69,7 @@ export function Section({
             {description && (
               <p
                 {...(animatedHeader ? { "data-animate": "fade-up" } : {})}
-                className="mt-4 max-w-2xl text-base leading-8 text-muted-foreground"
+                className="mt-5 max-w-2xl text-base leading-8 text-muted-foreground"
               >
                 {description}
               </p>

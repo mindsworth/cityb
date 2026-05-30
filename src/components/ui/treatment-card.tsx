@@ -12,11 +12,14 @@ import type { TreatmentCategory } from "@/content/cityb"
 
 export function TreatmentCard({ category }: { category: TreatmentCategory }) {
   return (
-    <Card className="group overflow-hidden rounded-lg transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_80px_rgba(50,37,18,0.1)]">
-      <div
-        className="h-56 bg-cover bg-center"
-        style={{ backgroundImage: `url(${category.heroImage})` }}
-      />
+    <Card className="group overflow-hidden rounded-2xl hover:-translate-y-1 hover:shadow-[var(--shadow-luxury-hover)]">
+      <div className="relative h-60 overflow-hidden">
+        <div
+          className="h-full w-full scale-105 bg-cover bg-center transition duration-700 group-hover:scale-110"
+          style={{ backgroundImage: `url(${category.heroImage})` }}
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent" />
+      </div>
       <CardHeader>
         <Badge className="w-fit">{category.eyebrow}</Badge>
         <CardTitle>{category.title}</CardTitle>
@@ -25,17 +28,17 @@ export function TreatmentCard({ category }: { category: TreatmentCategory }) {
       <CardContent>
         <div className="flex flex-wrap gap-2">
           {category.treatments.slice(0, 6).map((treatment) => (
-            <Badge key={treatment.name} className="tracking-normal normal-case">
+            <Badge
+              key={treatment.name}
+              className="border-border/60 bg-muted/50 tracking-normal text-muted-foreground normal-case"
+            >
               {treatment.name}
             </Badge>
           ))}
         </div>
-        <Link
-          to="/treatments"
-          className="mt-6 inline-flex items-center gap-2 text-xs font-semibold tracking-[0.22em] text-primary uppercase"
-        >
+        <Link to="/treatments" className="luxury-link mt-6">
           View all treatments
-          <RiArrowRightUpLine data-icon="inline-end" />
+          <RiArrowRightUpLine className="size-3.5" />
         </Link>
       </CardContent>
     </Card>
